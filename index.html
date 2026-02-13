@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            overflow-y: auto;
+        }
+
+        .page {
+            display: none;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 420px;
+            width: 90%;
+        }
+
+        /* PAGE 2 */
+        #page2 .card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        /* HORIZONTAL SCROLL */
+        .photos {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-behavior: smooth;
+            padding-bottom: 10px;
+            width: 100%;
+        }
+
+        .photos img {
+            flex: 0 0 auto;
+            width: 250px;
+            border-radius: 15px;
+        }
+
+        /* hide scrollbar (optional) */
+        .photos::-webkit-scrollbar {
+            display: none;
+        }
+        .photos {
+            scrollbar-width: none;
+        }
+
+        button {
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        #yesBtn {
+            background: white;
+            color: #ff4d6d;
+        }
+
+        #noBtn {
+            background: #ff4d6d;
+            color: white;
+            position: absolute;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <div class="card">
+        <h1>Will you be my Valentine? ❤️</h1>
+
+        <button id="yesBtn" onclick="goToPage2()">YES 💖</button>
+        <button id="noBtn">NO 💔</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <div class="card">
+        <h1>Happy Valentine ❤️</h1>
+
+        <p>
+         love you ya noushaaa❤️  
+        </p>
+
+        <div class="photos">
+            <img src="nada.jpeg" alt="">
+            <img src="nadaaa.jpeg" alt="">
+
+        </div>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("click", moveButton);
+
+    function moveButton() {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    function goToPage2() {
+        document.getElementById("page1").classList.remove("active");
+        document.getElementById("page2").classList.add("active");
+        noBtn.style.display = "none";
+    }
+</script>
+
+</body>
+</html>
